@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2 class="mb-4">Announcements</h2>
+<div class="row g-3">
+  {% for a in announcements %}
+  <div class="col-12">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h5 class="card-title mb-1">{{ a.title }}</h5>
+        <small class="text-muted">{{ a.created_at|date:"M d, Y" }}</small>
+        <p class="card-text mt-2 truncate">{{ a.content }}</p>
+        <a href="/announcements/{{ a.id }}/" class="btn btn-success btn-sm">Read</a>
+      </div>
+    </div>
+  </div>
+  {% empty %}
+  <p>No announcements yet.</p>
+  {% endfor %}
+</div>
+{% endblock %}
+
+
