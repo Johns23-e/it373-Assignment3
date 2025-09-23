@@ -23,7 +23,7 @@
       }
       .truncate-wrapper.is-truncated .fadeout { display: block; }
       /* Reusable Read More component */
-      .rm-wrapper { position: relative; }
+      .rm-wrapper { position: relative; overflow: hidden; transition: max-height .3s ease; }
       .rm-text { white-space: pre-wrap; line-height: 1.6; }
       .rm-truncate { overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
       .rm-fade { position: absolute; left:0; right:0; bottom:0; height:2rem; background: linear-gradient(to bottom, rgba(0,0,0,0), var(--bs-card-bg, #ffffff)); display:none; pointer-events:none; }
@@ -75,6 +75,8 @@
             var more = block.querySelector('[data-rm-more]');
             var less = block.querySelector('[data-rm-less]');
             if (!text || !more || !less) return;
+            var collapsedHeight = 0;
+            var expandedHeight = 0;
             function overflowing(){
               var was = text.classList.contains('rm-truncate');
               if (was) text.classList.remove('rm-truncate');
@@ -89,6 +91,8 @@
               less.style.display = 'none';
               more.setAttribute('aria-expanded','false');
               less.setAttribute('aria-expanded','false');
+              // animate to collapsed height
+              if (collapsedHeight){ block.style.maxHeight = collapsedHeight + 'px'; }
             }
             function expand(){
               text.classList.remove('rm-truncate');
@@ -97,11 +101,34 @@
               less.style.display = 'inline';
               more.setAttribute('aria-expanded','true');
               less.setAttribute('aria-expanded','true');
+              // set to expanded height then after transition remove limit
+              if (expandedHeight){
+                block.style.maxHeight = expandedHeight + 'px';
+                block.addEventListener('transitionend', function te(){
+                  block.removeEventListener('transitionend', te);
+                  block.style.maxHeight = 'none';
+                });
+              } else {
+                block.style.maxHeight = 'none';
+              }
             }
             // start collapsed if overflowing, else hide controls
             requestAnimationFrame(function(){
               text.classList.add('rm-truncate');
               var needToggle = overflowing() || (text.textContent && text.textContent.trim().length > 80);
+              // measure heights
+              // collapsed
+              text.classList.add('rm-truncate');
+              block.classList.add('is-truncated');
+              collapsedHeight = text.clientHeight;
+              // expanded
+              text.classList.remove('rm-truncate');
+              block.classList.remove('is-truncated');
+              expandedHeight = text.scrollHeight;
+              // reset back to collapsed visuals
+              text.classList.add('rm-truncate');
+              block.classList.add('is-truncated');
+              block.style.maxHeight = collapsedHeight + 'px';
               if (needToggle){
                 block.classList.add('is-truncated');
                 more.style.display = 'inline';
@@ -112,6 +139,7 @@
                 more.style.display = 'none';
                 less.style.display = 'none';
                 if (fade) fade.style.display = 'none';
+                block.style.maxHeight = 'none';
               }
             });
             more.addEventListener('click', function(e){ e.preventDefault(); expand(); });
