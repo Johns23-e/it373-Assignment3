@@ -37,7 +37,7 @@
       text.classList.remove('truncate');
       wrapper.classList.remove('is-truncated');
       readMoreBtn.style.display = 'none';
-      showLessBtn.style.display = '';
+      showLessBtn.style.display = 'inline-block';
       readMoreBtn.setAttribute('aria-expanded', 'true');
       showLessBtn.setAttribute('aria-expanded', 'true');
     }
@@ -45,7 +45,7 @@
     function collapse() {
       text.classList.add('truncate');
       wrapper.classList.add('is-truncated');
-      readMoreBtn.style.display = '';
+      readMoreBtn.style.display = 'inline-block';
       showLessBtn.style.display = 'none';
       readMoreBtn.setAttribute('aria-expanded', 'false');
       showLessBtn.setAttribute('aria-expanded', 'false');
@@ -57,7 +57,7 @@
       requestAnimationFrame(function(){
         if (isOverflowing(text)) {
           wrapper.classList.add('is-truncated');
-          readMoreBtn.style.display = '';
+          readMoreBtn.style.display = 'inline-block';
           showLessBtn.style.display = 'none';
         } else {
           // No overflow; show full text and hide both controls
