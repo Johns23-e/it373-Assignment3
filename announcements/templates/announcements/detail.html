@@ -30,7 +30,13 @@
     if (!readMoreBtn || !showLessBtn || !text || !wrapper) return;
 
     function isOverflowing(el) {
-      return el.scrollHeight > el.clientHeight || el.scrollWidth > el.clientWidth;
+      // Measure full height without clamp to decide if controls are needed
+      var wasTruncated = el.classList.contains('truncate');
+      if (wasTruncated) el.classList.remove('truncate');
+      var full = el.scrollHeight;
+      if (wasTruncated) el.classList.add('truncate');
+      // After re-applying, compare with clamped clientHeight
+      return full > el.clientHeight + 2; // small tolerance
     }
 
     function expand() {
