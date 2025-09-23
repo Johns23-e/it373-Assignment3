@@ -9,8 +9,15 @@
       <div class="card-body">
         <h5 class="card-title mb-1">{{ a.title }}</h5>
         <small class="text-muted">{{ a.created_at|date:"M d, Y" }}</small>
-        <p class="card-text mt-2 truncate">{{ a.content }}</p>
-        <a href="/announcements/{{ a.id }}/" class="btn btn-success btn-sm">Read</a>
+        <div class="mt-2 rm-wrapper" data-rm>
+          <div class="rm-text rm-truncate" data-rm-text>{{ a.content }}</div>
+          <div class="rm-fade" data-rm-fade aria-hidden="true"></div>
+          <div class="mt-2">
+            <a href="#" class="link-success" data-rm-more aria-expanded="false">Read more</a>
+            <a href="#" class="link-secondary ms-2" data-rm-less aria-expanded="false" style="display:none;">Show less</a>
+          </div>
+        </div>
+        <a href="/announcements/{{ a.id }}/" class="btn btn-success btn-sm mt-2">Open</a>
       </div>
     </div>
   </div>

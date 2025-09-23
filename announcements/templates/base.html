@@ -22,6 +22,12 @@
         display: none;
       }
       .truncate-wrapper.is-truncated .fadeout { display: block; }
+      /* Reusable Read More component */
+      .rm-wrapper { position: relative; }
+      .rm-text { white-space: pre-wrap; line-height: 1.6; }
+      .rm-truncate { overflow: hidden; display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; }
+      .rm-fade { position: absolute; left:0; right:0; bottom:0; height:2rem; background: linear-gradient(to bottom, rgba(0,0,0,0), var(--bs-card-bg, #ffffff)); display:none; pointer-events:none; }
+      .rm-wrapper.is-truncated .rm-fade { display:block; }
     </style>
   </head>
   <body>
@@ -60,6 +66,62 @@
       (function(){
         var y = document.getElementById('year');
         if (y) y.textContent = new Date().getFullYear();
+        // Initialize reusable Read More components
+        function initReadMore(root){
+          var blocks = (root || document).querySelectorAll('[data-rm]');
+          blocks.forEach(function(block){
+            var text = block.querySelector('[data-rm-text]');
+            var fade = block.querySelector('[data-rm-fade]');
+            var more = block.querySelector('[data-rm-more]');
+            var less = block.querySelector('[data-rm-less]');
+            if (!text || !more || !less) return;
+            function overflowing(){
+              var was = text.classList.contains('rm-truncate');
+              if (was) text.classList.remove('rm-truncate');
+              var full = text.scrollHeight;
+              if (was) text.classList.add('rm-truncate');
+              return full > text.clientHeight + 2;
+            }
+            function collapse(){
+              text.classList.add('rm-truncate');
+              block.classList.add('is-truncated');
+              more.style.display = 'inline';
+              less.style.display = 'none';
+              more.setAttribute('aria-expanded','false');
+              less.setAttribute('aria-expanded','false');
+            }
+            function expand(){
+              text.classList.remove('rm-truncate');
+              block.classList.remove('is-truncated');
+              more.style.display = 'none';
+              less.style.display = 'inline';
+              more.setAttribute('aria-expanded','true');
+              less.setAttribute('aria-expanded','true');
+            }
+            // start collapsed if overflowing, else hide controls
+            requestAnimationFrame(function(){
+              text.classList.add('rm-truncate');
+              if (overflowing()){
+                block.classList.add('is-truncated');
+                more.style.display = 'inline';
+                less.style.display = 'none';
+              } else {
+                text.classList.remove('rm-truncate');
+                block.classList.remove('is-truncated');
+                more.style.display = 'none';
+                less.style.display = 'none';
+                if (fade) fade.style.display = 'none';
+              }
+            });
+            more.addEventListener('click', function(e){ e.preventDefault(); expand(); });
+            less.addEventListener('click', function(e){ e.preventDefault(); collapse(); });
+          });
+        }
+        if (document.readyState === 'loading'){
+          document.addEventListener('DOMContentLoaded', function(){ initReadMore(document); });
+        } else {
+          initReadMore(document);
+        }
       })();
     </script>
     {% block extra_js %}{% endblock %}
