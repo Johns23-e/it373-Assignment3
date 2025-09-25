@@ -1,13 +1,79 @@
 {% extends 'base.html' %}
 
 {% block content %}
-<div class="p-5 mb-4 bg-light rounded-3">
-  <div class="container-fluid py-5">
-    <h1 class="display-5 fw-bold">Welcome to PYAP Rizal</h1>
-    <p class="col-md-8 fs-5">Showcasing activities and announcements from the Vice President's office.</p>
-    <a class="btn btn-success btn-lg" href="/announcements/">View Announcements</a>
+<!-- Hero / Welcome Section -->
+<div class="p-5 mb-4 bg-light rounded-3 shadow-sm">
+  <div class="container-fluid py-5 text-center">
+    <h1 class="display-4 fw-bold text-success">Welcome to PYAP Rizal</h1>
+    <p class="col-lg-8 mx-auto fs-5 text-muted">
+      Showcasing activities and announcements from the Vice President's office.
+    </p>
+    <a class="btn btn-success btn-lg px-4" href="/announcements/">View Announcements</a>
+  </div>
+</div>
+
+<!-- About Section -->
+<div class="container my-5">
+  <div class="row align-items-center">
+    <div class="col-md-6 mb-4 mb-md-0">
+      <h2 class="fw-bold mb-3 text-success">About PYAP Rizal</h2>
+      <p class="text-muted">
+        The <strong>Pag-asa Youth Association of the Philippines (PYAP) Rizal</strong> 
+        is a community-based youth organization dedicated to empowering young people 
+        through <em>leadership training, educational programs, and active community service</em>.  
+        Our mission is to nurture responsible and capable leaders who will contribute 
+        positively to Rizal, Dulag, and beyond.
+      </p>
+    </div>
+  </div>
+</div>
+
+<hr class="my-5">
+
+<!-- Contact Section -->
+<div class="bg-dark text-light py-5 mt-5">
+  <div class="container">
+    <div class="row">
+      
+      <!-- Contact Info -->
+      <div class="col-md-6 mb-4">
+        <h4 class="fw-bold text-success mb-4">Contact Us</h4>
+        <p class="mb-2">
+          <i class="bi bi-geo-alt-fill text-success me-2"></i>
+          Youth Center, Rizal, Dulag, Leyte
+        </p>
+        <p class="mb-2">
+          <i class="bi bi-envelope-fill text-success me-2"></i>
+          <a href="mailto:pyaprizal@gmail.com" class="text-light text-decoration-none">
+            pyaprizal@gmail.com
+          </a>
+        </p>
+        <p class="mb-0">
+          <i class="bi bi-facebook text-success me-2"></i>
+          <a href="https://facebook.com" target="_blank" class="text-light text-decoration-none">
+            PYAP Rizal Official
+          </a>
+        </p>
+      </div>
+
+      <!-- Contact Form -->
+      <div class="col-md-6">
+        <h4 class="fw-bold text-success mb-4">Send Us a Message</h4>
+        <form>
+          <div class="mb-3">
+            <input type="text" class="form-control" placeholder="Your Name" required>
+          </div>
+          <div class="mb-3">
+            <input type="email" class="form-control" placeholder="Your Email" required>
+          </div>
+          <div class="mb-3">
+            <textarea class="form-control" rows="3" placeholder="Your Message" required></textarea>
+          </div>
+          <button type="submit" class="btn btn-success px-4">Send</button>
+        </form>
+      </div>
+
+    </div>
   </div>
 </div>
 {% endblock %}
-
-

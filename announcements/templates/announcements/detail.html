@@ -15,7 +15,7 @@
         <button id="showLessBtn" class="btn btn-outline-secondary btn-sm" aria-controls="contentText" aria-expanded="true" style="display:none;">Show less</button>
       </div>
     </div>
-    <a href="/announcements/" class="btn btn-link mt-3">Back to list</a>
+    <a href="/announcements/" class="btn btn-link mt-3">Show less</a>
   </div>
 </article>
 {% endblock %}
@@ -30,13 +30,11 @@
     if (!readMoreBtn || !showLessBtn || !text || !wrapper) return;
 
     function isOverflowing(el) {
-      // Measure full height without clamp to decide if controls are needed
       var wasTruncated = el.classList.contains('truncate');
       if (wasTruncated) el.classList.remove('truncate');
       var full = el.scrollHeight;
       if (wasTruncated) el.classList.add('truncate');
-      // After re-applying, compare with clamped clientHeight
-      return full > el.clientHeight + 2; // small tolerance
+      return full > el.clientHeight + 2;
     }
 
     function expand() {
@@ -58,7 +56,6 @@
     }
 
     function initialize() {
-      // Start collapsed
       text.classList.add('truncate');
       requestAnimationFrame(function(){
         if (isOverflowing(text)) {
@@ -66,7 +63,6 @@
           readMoreBtn.style.display = 'inline-block';
           showLessBtn.style.display = 'none';
         } else {
-          // No overflow; show full text and hide both controls
           text.classList.remove('truncate');
           wrapper.classList.remove('is-truncated');
           readMoreBtn.style.display = 'none';
@@ -90,5 +86,3 @@
   })();
 </script>
 {% endblock %}
-
-
